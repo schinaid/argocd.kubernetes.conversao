@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app-conversao
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    namespace: conversao
+    server: https://kubernetes.default.svc
+  source:
+    repoURL: https://github.com/schinaid/web-page-deploy.git
+    targetRevision: HEAD
+    ref: values
+    path: kustomize
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
